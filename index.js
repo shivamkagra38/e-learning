@@ -46,7 +46,7 @@ app.get('/ECE', (req,res) =>{
   res.render("ECE/home")
 })
 app.get('/EEE', (req,res) =>{
-  res.render("EEE/home")
+  res.send("Not Available");
 })
 app.get('/IT', (req,res) =>{
   res.render("IT/itHome")
