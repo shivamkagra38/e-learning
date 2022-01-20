@@ -88,7 +88,7 @@
             margin-bottom: 45px;
             text-align: center;
             font-size: 40px;
-            color: #645f88;
+            color: #004AAD;
         }
 
         .form-button {
@@ -96,18 +96,18 @@
         }
 
         .form-button:hover {
-            box-shadow: 3px 3px 4px #645f88;
+            box-shadow: 3px 3px 4px #FFFF;
         }
 
         .btn {
             color: white;
-            background-color: #6c55f9;
-            border: 2px solid #4939a9;
+            background-color: #004AAD;
+            border: 2px solid #004AAD;
         }
 
         .btn:hover {
-            color: white;
-            background-color: #6c55f9;
+            color: #004AAD;
+            background-color: #fff;
         }
 
         .page-banner {
@@ -181,7 +181,7 @@
 <!--Nav Bar-->
 <%- include('./nav') %>
     <!-- /Nav Bar-->
-
+<!--
     <header>
         <div class="container">
             <div class="page-banner bg-light">
@@ -226,31 +226,31 @@
                     </div>
                     <p class="contact-heading mb-3 font-weight-medium text-lg">Email Address</p>
                     <p class="mb-0"><a href="#" class="text-secondary">teamengineersece@gmail.com</a></p>
-                    <!-- <p class="mb-0"><a href="#" class="text-secondary">teamengineers.com</a></p> -->
+                    <p class="mb-0"><a href="#" class="text-secondary">teamengineers.com</a></p>
                 </div>
             </div>
         </div>
-
+    -->
         <div class="form-container mt-4">
             <div class="form-items">
                 <div class="form-content">
-                    <form action="#" class="contact-form py-5 px-lg-5">
-                        <h2 class="form-heading">Get in touch</h2>
+                    <form method="post" autocomplete="off" name="google-sheet" class="contact-form py-5 px-lg-5">
+                        <h2 class="form-heading">Get In Touch</h2>
                         <div class="row form-group">
                             <div class="col-md-6 mb-3 mb-md-0">
                                 <label class="text-black" for="fname">First Name</label>
-                                <input type="text" id="fname" class="form-control">
+                                <input type="text" id="fname" class="form-control" name="First Name"required>
                             </div>
                             <div class="col-md-6">
                                 <label class="text-black" for="lname">Last Name</label>
-                                <input type="text" id="lname" class="form-control">
+                                <input type="text" id="lname" class="form-control" name="Last Name">
                             </div>
                         </div>
 
                         <div class="row form-group">
                             <div class="col-md-12">
                                 <label class="text-black" for="email">Email</label>
-                                <input type="email" id="email" class="form-control">
+                                <input type="email" id="email" class="form-control" name="E-mail"required >
                             </div>
                         </div>
 
@@ -258,23 +258,25 @@
 
                             <div class="col-md-12">
                                 <label class="text-black" for="subject">Subject</label>
-                                <input type="text" id="subject" class="form-control">
+                                <input type="text" id="subject" class="form-control" name="Subject">
                             </div>
                         </div>
 
                         <div class="row form-group">
                             <div class="col-md-12">
                                 <label class="text-black" for="message">Message</label>
-                                <textarea name="message" id="message" cols="30" rows="5" class="form-control"
-                                    placeholder="Any suggestion for us..."></textarea>
+                                <textarea name="Message" id="message" cols="30" rows="5" class="form-control"
+                                    placeholder="Any suggestion for us..." required ></textarea>
                             </div>
                         </div>
-
+                        <h5 class="text-center text-success" id="tsi"></h5>
                         <div class="row form-group mt-4">
                             <div class="form-button">
-                                <input type="submit" value="Send Message" class="btn">
+                                
+                                <input type="submit"  value="Send Message" id="tsi2" class="btn" onclick="check()">
                             </div>
                         </div>
+                 
                     </form>
                 </div>
             </div>
@@ -308,6 +310,23 @@
                 return false;
             });
         });
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyheM2d_gw3tzd_ozihFJu4OePqVXQHLlJeQFojTi6YrZ684Nw/exec';
+        const form = document.forms['google-sheet'];
+      
+        form.addEventListener('submit', e => {
+            document.getElementById("tsi").innerHTML="Please Wait!";
+         e.preventDefault();
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {document.getElementById("tsi").innerHTML="Form Submitted Succesfully";document.getElementById("tsi2").style.display="none";})
+        .catch(error => {console.error('Error!', error.message);document.getElementById("tsi").innerHTML="Form Has not been Submitted.Kindly Reload the page";
+        
+        document.getElementById("tsi2").style.color="red";
+        document.getElementById("tsi2").style.display="none";});
+
+
+  });
+
+     
     </script>
 
 </html>
