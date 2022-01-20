@@ -269,7 +269,10 @@
                                     placeholder="Any suggestion for us..." required ></textarea>
                             </div>
                         </div>
+                       
                         <h5 class="text-center text-success" id="tsi"></h5>
+                        <h5 class="text-center text-danger" id="warning"></h5>
+
                         <div class="row form-group mt-4">
                             <div class="form-button">
                                 
@@ -310,7 +313,7 @@
                 return false;
             });
         });
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyheM2d_gw3tzd_ozihFJu4OePqVXQHLlJeQFojTi6YrZ684Nw/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyheM2d_gw3tzd_ozihFJu4OePqVXQHLlJeQFojTi6YrZ684N/exec';
         const form = document.forms['google-sheet'];
       
         form.addEventListener('submit', e => {
@@ -318,9 +321,9 @@
          e.preventDefault();
         fetch(scriptURL, { method: 'POST', body: new FormData(form)})
         .then(response => {document.getElementById("tsi").innerHTML="Form Submitted Succesfully";document.getElementById("tsi2").style.display="none";})
-        .catch(error => {console.error('Error!', error.message);document.getElementById("tsi").innerHTML="Form Has not been Submitted.Kindly Reload the page";
+        .catch(error => {console.error('Error!', error.message);document.getElementById("warning").innerHTML="Form Has not been Submitted.Kindly Reload the page :)";
         
-        document.getElementById("tsi").style.color="red";
+        document.getElementById("tsi").innerHTML="";
         document.getElementById("tsi2").style.display="none";});
 
 
