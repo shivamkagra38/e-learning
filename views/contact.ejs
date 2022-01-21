@@ -2,6 +2,7 @@
 <html>
 
 <head>
+
     <title>Team Engineers</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +26,10 @@
         rel="stylesheet">
     <!-- / Fonts Used-->
     <style>
+    body{
+   
+
+    }
         html {
             scroll-behavior: smooth;
         }
@@ -89,6 +94,7 @@
             text-align: center;
             font-size: 40px;
             color: #004AAD;
+        
         }
 
         .form-button {
@@ -276,7 +282,7 @@
                         <div class="row form-group mt-4">
                             <div class="form-button">
                                 
-                                <input type="submit"  value="Send Message" id="tsi2" class="btn" onclick="check()">
+                                <input type="submit"  value="Send Message" id="tsi2" class="btn">
                             </div>
                         </div>
                  
@@ -313,7 +319,8 @@
                 return false;
             });
         });
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyheM2d_gw3tzd_ozihFJu4OePqVXQHLlJeQFojTi6YrZ684Nw/exec';
+     
+          const scriptURL = 'https://script.google.com/macros/s/AKfycbyheM2d_gw3tzd_ozihFJu4OePqVXQHLlJeQFojTi6YrZ684Nw/exec';
         const form = document.forms['google-sheet'];
       
         form.addEventListener('submit', e => {
