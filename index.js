@@ -44,7 +44,7 @@ app.get('/ECE', (req,res) =>{
   res.render("ECE/home")
 })
 app.get('/EEE', (req,res) =>{
-  res.send("Not Available");
+  res.render("EEE/home")
 })
 app.get('/IT', (req,res) =>{
   res.render("IT/itHome")
@@ -118,17 +118,16 @@ res.render("./ECE/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
 
 
 
-/*
 
 //EEE Branch Starts Here
 
 // For ECE Branch PYQ
 app.get('/EEE/PYQ/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=1 && sem<=8){
-  var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'pyq'";
   var ECE = con.query(picker);
-  var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
+  var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'pyq'";
   var ECE2 = con.query(picker2);
   console.log(ECE2);
  res.render("./EEE/PYQ" , {ECE:ECE , ECE2:ECE2,sem:sem});
@@ -140,10 +139,10 @@ app.get('/EEE/PYQ/:sem', function(req, res){
 // For ECE Branch notes
 app.get('/EEE/notes/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=1 && sem<=8){
-  var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'notes'";
   var ECE = con.query(picker);
-  var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
+  var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'notes'";
   var ECE2 = con.query(picker2);
   console.log(ECE2);
  res.render("./EEE/notes" , {ECE:ECE , ECE2:ECE2,sem:sem});
@@ -155,10 +154,10 @@ app.get('/EEE/notes/:sem', function(req, res){
 // For ECE Branch books
 app.get('/EEE/books/:sem', function(req, res){
 var sem = req.params.sem;
-   if(sem>=1 && sem<=8){
-var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'books'";
+   if(sem>=1 && sem<=1){
+var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'books'";
 var ECE = con.query(picker);
-var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'books'";
+var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'books'";
 var ECE2 = con.query(picker2);
 console.log(ECE2);
 res.render("./EEE/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
@@ -167,12 +166,29 @@ res.render("./EEE/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
      res.send("Wrong URL");
    }
 });
+
+app.get('/EEE/lab/:sem', function(req, res){
+  var sem = req.params.sem;
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'lab'";
+  var ECE = con.query(picker);
+  var picker2 = "SELECT name , subject,semester,link FROM EEE WHERE semester ='"+sem+"'"+"AND "+"stream = 'EEE'"+"AND "+"type = 'lab'";
+  var ECE2 = con.query(picker2);
+  console.log(ECE2);
+  res.render("./EEE/lab" , {ECE:ECE , ECE2:ECE2,sem:sem});
+     }
+     else{
+       res.send("Wrong URL");
+     }
+  });
+
+
 // ECE branch Ends Here 
 
 
 
 
 
-*/
+
 
 
