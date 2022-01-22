@@ -103,6 +103,20 @@ res.render("./ECE/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
      res.send("Wrong URL");
    }
 });
+app.get('/ECE/lab/:sem', function(req, res){
+  var sem = req.params.sem;
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'lab'";
+  var ECE = con.query(picker);
+  var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'lab'";
+  var ECE2 = con.query(picker2);
+  console.log(ECE2);
+  res.render("./ECE/lab" , {ECE:ECE , ECE2:ECE2,sem:sem});
+     }
+     else{
+       res.send("Wrong URL");
+     }
+  });
 // ECE branch Ends Here 
 
 
