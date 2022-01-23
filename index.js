@@ -61,7 +61,7 @@ app.get('/MECH', (req,res) =>{
 // For ECE Branch PYQ
 app.get('/ECE/PYQ/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=1 && sem<=3){
+     if(sem>=1 && sem<=1){
   var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
   var ECE = con.query(picker);
   var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
@@ -198,11 +198,4 @@ app.get('/EEE/lab/:sem', function(req, res){
 
 
 // ECE branch Ends Here 
-
-
-
-
-
-
-
 
