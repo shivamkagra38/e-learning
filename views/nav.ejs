@@ -21,11 +21,29 @@
           <li class="nav-item <%=contact%>">
             <a class="nav-link" href="/contact">Contact</a>
           </li>
+          <li>
+            <div class="custom-control custom-switch mt-2">
+              <input type="checkbox" class="custom-control-input form-control-lg" id="customSwitch1" onclick="darkMode()" >
+              <label class="custom-control-label" for="customSwitch1" style="font-weight: bold;">Dark Mode</label>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  
+  <script>
+    var count= 0;
+    function darkMode()
+    {
+       count = count+1;
+      var element = document.getElementsByTagName('html')[0];
+      element.style.filter="invert(1)";
+      if(count==2){
+       count =0;
+       element.style.filter="invert(0)";
+      }
+    }
+  </script>
 
   
