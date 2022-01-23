@@ -54,6 +54,18 @@
               <a class="dropdown-item" href="/MECH">Mechanical Engineering</a>
             </div>
           </div>
+        
+<!-- Default switch 
+<div class="custom-control custom-switch">
+  <input type="checkbox" class="custom-control-input" id="customSwitches" onclick="darkMode()">
+  <label class="custom-control-label" for="customSwitches">Dark Mode<sup> BETA</sup></label>
+</div>-->
+
+<label class="switch">
+  <input type="checkbox" id="customSwitches" onclick="darkMode()"></input>
+  <span class="slider"></span>
+</label>
+<label for="customSwitches">Dark Mode<sup> BETA</sup></label>
         </center>
       </div>
       <div class="col-md-6 order-md-1 order-0">
@@ -82,6 +94,17 @@
 
   <%-include('./footer')%>
   <script>
+    var count= 0;
+    function darkMode()
+    {
+       count = count+1;
+      var element = document.getElementsByTagName('html')[0];
+      element.style.filter="invert(1)";
+      if(count==2){
+       count =0;
+       element.style.filter="invert(0)";
+      }
+    }
   </script>
   </body>
 
