@@ -24,7 +24,7 @@
           <li>
             <div class="custom-control custom-switch mt-2">
               <input type="checkbox" class="custom-control-input form-control-lg" id="customSwitch1" onclick="darkMode()" >
-              <label class="custom-control-label" for="customSwitch1" style="font-weight: bold;">Dark Mode</label>
+              <label class="custom-control-label" for="customSwitch1" style="font-weight: bold;">Dark Mode<sup>BETA</sup></label>
             </div>
           </li>
         </ul>
@@ -32,17 +32,29 @@
     </div>
   </nav>
 
+  <audio controls id="player">
+    <source src="horse.mp3" type="audio/mpeg">
+  </audio>
   <script>
+
     var count= 0;
     function darkMode()
     {
+
        count = count+1;
+       if(count==1){
       var element = document.getElementsByTagName('html')[0];
       element.style.filter="invert(1)";
+      var play = document.getElementById("player");
+        play.play();
+       }
       if(count==2){
        count =0;
        element.style.filter="invert(0)";
       }
+
+      
+      
     }
   </script>
 
