@@ -288,7 +288,7 @@ app.get('/IT/notes/:sem', function(req, res){
      }
 });
 // For ECE Branch books
-app.get('/ECE/books/:sem', function(req, res){
+app.get('/IT/books/:sem', function(req, res){
 var sem = req.params.sem;
    if(sem>=1 && sem<=1){
 var picker = "SELECT DISTINCT subject FROM IT WHERE semester ='"+sem+"'"+"AND "+"stream = 'IT'"+"AND "+"type = 'books'";
