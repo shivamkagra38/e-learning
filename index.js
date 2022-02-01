@@ -35,7 +35,7 @@ app.get('/contact', function(req, res){
   });
 
 app.get('/BIO', (req,res) =>{
-  res.render("BIO/biotechHome")
+  res.render("IT/home");
 })
 app.get('/CSE', (req,res) =>{
   res.render("CSE/home")
@@ -76,7 +76,7 @@ app.get('/ECE/PYQ/:sem', function(req, res){
 // For ECE Branch notes
 app.get('/ECE/notes/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=1 && sem<=3){
+     if(sem>=1 && sem<=1){
   var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
   var ECE = con.query(picker);
   var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
@@ -258,7 +258,7 @@ app.get('/CSE/lab/:sem', function(req, res){
 //IT Branch Starts Here
 
 // For IT Branch PYQ
-app.get('/IT/PYQ/:sem', function(req, res){
+app.get('/BIO/PYQ/:sem', function(req, res){
   var sem = req.params.sem;
      if(sem>=1 && sem<=1){
   var picker = "SELECT DISTINCT subject FROM IT WHERE semester ='"+sem+"'"+"AND "+"stream = 'IT'"+"AND "+"type = 'pyq'";
@@ -273,7 +273,7 @@ app.get('/IT/PYQ/:sem', function(req, res){
      }
 });
 // For ECE Branch notes
-app.get('/IT/notes/:sem', function(req, res){
+app.get('/BIO/notes/:sem', function(req, res){
   var sem = req.params.sem;
      if(sem>=1 && sem<=1){
   var picker = "SELECT DISTINCT subject FROM IT WHERE semester ='"+sem+"'"+"AND "+"stream = 'IT'"+"AND "+"type = 'notes'";
@@ -288,7 +288,7 @@ app.get('/IT/notes/:sem', function(req, res){
      }
 });
 // For ECE Branch books
-app.get('/IT/books/:sem', function(req, res){
+app.get('/BIO/books/:sem', function(req, res){
 var sem = req.params.sem;
    if(sem>=1 && sem<=1){
 var picker = "SELECT DISTINCT subject FROM IT WHERE semester ='"+sem+"'"+"AND "+"stream = 'IT'"+"AND "+"type = 'books'";
@@ -302,7 +302,7 @@ res.render("./IT/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
      res.send("Wrong URL");
    }
 });
-app.get('/IT/lab/:sem', function(req, res){
+app.get('/BIO/lab/:sem', function(req, res){
   var sem = req.params.sem;
      if(sem>=1 && sem<=1){
   var picker = "SELECT DISTINCT subject FROM IT WHERE semester ='"+sem+"'"+"AND "+"stream = 'IT'"+"AND "+"type = 'lab'";
