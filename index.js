@@ -21,6 +21,7 @@ const con = new Mysql({
  });
 
 
+
 app.get('/', function(req, res){
     res.render("home",{home:"active",about:"",our_team:"",contact:""}) ;
   });
