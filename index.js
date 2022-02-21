@@ -39,19 +39,19 @@ app.get('/BIO', (req,res) =>{
   res.render("IT/home");
 })
 app.get('/CSE', (req,res) =>{
-  res.render("CSE/home")
+  res.render("CSE/home");
 })
 app.get('/ECE', (req,res) =>{
-  res.render("ECE/home")
+  res.render("ECE/home");
 })
 app.get('/EEE', (req,res) =>{
-  res.render("EEE/home")
+  res.render("EEE/home");
 })
 app.get('/IT', (req,res) =>{
-  res.render("IT/home")
+  res.render("IT/home");
 })
 app.get('/MECH', (req,res) =>{
-  res.render("MECH/mechHome")
+  res.render("MECH/home");
 })
 
 
@@ -303,6 +303,7 @@ res.render("./IT/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
      res.send("Wrong URL");
    }
 });
+
 app.get('/BIO/lab/:sem', function(req, res){
   var sem = req.params.sem;
      if(sem>=1 && sem<=1){
@@ -312,6 +313,72 @@ app.get('/BIO/lab/:sem', function(req, res){
   var ECE2 = con.query(picker2);
   console.log(ECE2);
   res.render("./IT/lab" , {ECE:ECE , ECE2:ECE2,sem:sem});
+     }
+     else{
+       res.send("Wrong URL");
+     }
+  });
+// ECE branch Ends Here 
+
+
+
+
+//ECE Branch Starts Here
+
+// For ECE Branch PYQ
+app.get('/MECH/PYQ/:sem', function(req, res){
+  var sem = req.params.sem;
+     if(sem>=1 && sem<=3){
+  var picker = "SELECT DISTINCT subject FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'pyq'";
+  var ECE = con.query(picker);
+  var picker2 = "SELECT name , subject,semester,link FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'pyq'";
+  var ECE2 = con.query(picker2);
+  console.log(ECE2);
+ res.render("./MECH/PYQ" , {ECE:ECE , ECE2:ECE2,sem:sem});
+     }
+     else{
+       res.send("Wrong URL");
+     }
+});
+// For ECE Branch notes
+app.get('/MECH/notes/:sem', function(req, res){
+  var sem = req.params.sem;
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'notes'";
+  var ECE = con.query(picker);
+  var picker2 = "SELECT name , subject,semester,link FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'notes'";
+  var ECE2 = con.query(picker2);
+  console.log(ECE2);
+ res.render("./MECH/notes" , {ECE:ECE , ECE2:ECE2,sem:sem});
+     }
+     else{
+       res.send("Wrong URL");
+     }
+});
+// For ECE Branch books
+app.get('/MECH/books/:sem', function(req, res){
+var sem = req.params.sem;
+   if(sem>=1 && sem<=1){
+var picker = "SELECT DISTINCT subject FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'books'";
+var ECE = con.query(picker);
+var picker2 = "SELECT name , subject,semester,link FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'books'";
+var ECE2 = con.query(picker2);
+console.log(ECE2);
+res.render("./MECH/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
+   }
+   else{
+     res.send("Wrong URL");
+   }
+});
+app.get('/MECH/lab/:sem', function(req, res){
+  var sem = req.params.sem;
+     if(sem>=1 && sem<=1){
+  var picker = "SELECT DISTINCT subject FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'lab'";
+  var ECE = con.query(picker);
+  var picker2 = "SELECT name , subject,semester,link FROM MECH WHERE semester ='"+sem+"'"+"AND "+"stream = 'MECH'"+"AND "+"type = 'lab'";
+  var ECE2 = con.query(picker2);
+  console.log(ECE2);
+  res.render("./MECH/lab" , {ECE:ECE , ECE2:ECE2,sem:sem});
      }
      else{
        res.send("Wrong URL");

@@ -73,7 +73,7 @@
             width: 80%;
             height: 3px;
             border-radius: 40px;
-            background-color: #6C55F9;
+            background-color: #004AAD;
             animation-name: custom;
             animation-duration: 2s;
             animation-timing-function: ease-out;
@@ -95,7 +95,7 @@
 </head>
 
 <!-- /Nav Bar-->
-<%-include('../nav')%>
+<%-include('../nav2')%>
     <!-- /Nav Bar-->
 
     <!--1st Container -->
@@ -114,52 +114,70 @@
                     </button>
                     <div class="dropdown-menu">
                         <h5 class="dropdown-header">Semester Selection Menu</h5>
-                        <a class="dropdown-item" href="">Semester 1</a>
-                        <a class="dropdown-item" href="">Semester 2</a>
-                        <a class="dropdown-item" href="">Semester 3</a>
-                        <a class="dropdown-item" href="">Semester 4</a>
-                        <a class="dropdown-item" href="">Semester 5</a>
-                        <a class="dropdown-item" href="">Semester 6</a>
-                        <a class="dropdown-item" href="">Semester 7</a>
-                        <a class="dropdown-item" href="">Semester 8</a>
+                        <a class="dropdown-item" href="/MECH/books/1">Semester 1</a>
+                        <a class="dropdown-item" href="/MECH/books/2">Semester 2</a>
+                        <a class="dropdown-item" href="/MECH/books/3">Semester 3</a>
+                        <a class="dropdown-item" href="/MECH/books/4">Semester 4</a>
+                        <a class="dropdown-item" href="/MECH/books/5">Semester 5</a>
+                        <a class="dropdown-item" href="/MECH/books/6">Semester 6</a>
+                        <a class="dropdown-item" href="/MECH/books/7">Semester 7</a>
+                        <a class="dropdown-item" href="/MECH/books/8">Semester 8</a>
                     </div>
-
+                   <span>
                     <button type="button" class="btn branch dropdown-toggle btn-lg" data-toggle="dropdown">
-                            NOTES
-                    </button>
+                        NOTES
+                </button>
                     <div class="dropdown-menu">
                         <h5 class="dropdown-header">Semester Selection Menu</h5>
-                        <a class="dropdown-item" href="">Semester 1</a>
-                        <a class="dropdown-item" href="">Semester 2</a>
-                        <a class="dropdown-item" href="">Semester 3</a>
-                        <a class="dropdown-item" href="">Semester 4</a>
-                        <a class="dropdown-item" href="">Semester 5</a>
-                        <a class="dropdown-item" href="">Semester 6</a>
-                        <a class="dropdown-item" href="">Semester 7</a>
-                        <a class="dropdown-item" href="">Semester 8</a>
+                        <a class="dropdown-item" href="/MECH/notes/1">Semester 1</a>
+                        <a class="dropdown-item" href="/MECH/notes/2">Semester 2</a>
+                        <a class="dropdown-item" href="/MECH/notes/3">Semester 3</a>
+                        <a class="dropdown-item" href="/MECH/notes/4">Semester 4</a>
+                        <a class="dropdown-item" href="/MECH/notes/5">Semester 5</a>
+                        <a class="dropdown-item" href="/MECH/notes/6">Semester 6</a>
+                        <a class="dropdown-item" href="/MECH/notes/7">Semester 7</a>
+                        <a class="dropdown-item" href="/MECH/notes/8">Semester 8</a>
                     </div>
-
+                </span>
+                <span>
                     <button type="button" class="btn branch dropdown-toggle btn-lg" data-toggle="dropdown">
-                            PYQs
-                    </button>
+                        PYQs
+                </button>
                     <div class="dropdown-menu">
                         <h5 class="dropdown-header">Semester Selection Menu</h5>
-                        <a class="dropdown-item" href="">Semester 1</a>
-                        <a class="dropdown-item" href="">Semester 2</a>
-                        <a class="dropdown-item" href="">Semester 3</a>
-                        <a class="dropdown-item" href="">Semester 4</a>
-                        <a class="dropdown-item" href="">Semester 5</a>
-                        <a class="dropdown-item" href="">Semester 6</a>
-                        <a class="dropdown-item" href="">Semester 7</a>
-                        <a class="dropdown-item" href="">Semester 8</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/1">Semester 1</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/2">Semester 2</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/3">Semester 3</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/4">Semester 4</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/5">Semester 5</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/6">Semester 6</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/7">Semester 7</a>
+                        <a class="dropdown-item" href="/MECH/PYQ/8">Semester 8</a>
                     </div>
+                    </span>
+                    <span>
+                        <button type="button" class="btn branch dropdown-toggle btn-lg" data-toggle="dropdown">
+                            Lab
+                    </button>
+                        <div class="dropdown-menu">
+                            <h5 class="dropdown-header">Semester Selection Menu</h5>
+                            <a class="dropdown-item" href="/MECH/lab/1">Semester 1</a>
+                            <a class="dropdown-item" href="/MECH/lab/2">Semester 2</a>
+                            <a class="dropdown-item" href="/MECH/lab/3">Semester 3</a>
+                            <a class="dropdown-item" href="/MECH/lab/4">Semester 4</a>
+                            <a class="dropdown-item" href="/MECH/PYQ/5">Semester 5</a>
+                            <a class="dropdown-item" href="/MECH/lab/6">Semester 6</a>
+                            <a class="dropdown-item" href="/MECH/lab/7">Semester 7</a>
+                            <a class="dropdown-item" href="/MECH/lab/8">Semester 8</a>
+                        </div>
+                        </span>
                 </div>
 
             </div>
         </div> <!-- .container -->
     </div> <!-- .page-section -->
     <!-- /1st Container -->
-
+    <%-include('../footer')%>
     </body>
 
 </html>
