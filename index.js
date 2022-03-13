@@ -33,11 +33,16 @@ console.log(g);
      }
  }
 });
-
+try{
 app.get('/b', function(req, res){
+  res.clearCookie();
  
 });
+}
+catch(e)
+{
 
+}
 app.get('/', function(req, res){
     res.render("home",{home:"active",about:"",our_team:"",contact:""}) ;
   });
