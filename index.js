@@ -33,10 +33,14 @@ console.log(g);
      }
  }
 });
+
 try{
-app.get('/b', function(req, res){
-  res.clearCookie();
+app.get('/b', function(req, res,next){
  
+
+});
+app.get('/DCT', function(req, res,next){
+ console.log("Shivam");
 });
 }
 catch(e)

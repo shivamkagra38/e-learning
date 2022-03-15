@@ -9,23 +9,17 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  
-  
 </head>
-
 <body >
 <div style="width: 100vw; height: 100vh; position: relative; background-color: #004AAD"> 
-  <iframe sandbox="allow-scripts allow-same-origin"  onload="b()" id="POWER" src="https://drive.google.com/file/d/1RXIcQLqF8heksfhP12yFAAs3SvmPdpPI/preview"  style="width: 100vw; height: 100vh;"  frameborder="0" scrolling="no" seamless=""></iframe>
+  <iframe sandbox="allow-scripts allow-same-origin"  onload="b()" id="POWER" src="/preview"  style="width: 100vw; height: 100vh;"  frameborder="0" scrolling="no" seamless=""></iframe>
  <a href="/"><div style=" border-radius:5px; width: 66px; height: 55px; position: absolute;right: 12px; top: 12px;background:#004AAD; color:white">
      <center><i class="material-icons" style="margin-top:10px;" >HOME</i></center>
    </div>
 </a>
 </div>
 <script>
-
-
   /*
   var secret = "https://drive.google.com/file/d/"+ document.cookie.substring(6)+"/preview";
   alert(secret);
@@ -41,22 +35,19 @@
     }   
 }
 */
-
 document.getElementById('POWER').src = "https://drive.google.com/file/d/"+ document.cookie.substring(6)+"/preview";
+
 
  function d()
  {
-
   //
-
  }
 
 function b()
 {
 
- document.getElementById('POWER').src = "/b";
- document.execCommand('Stop');
- window.stop();
+// document.getElementById('POWER').src = "/b";
+
 
   
 }
