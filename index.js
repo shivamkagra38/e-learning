@@ -67,7 +67,7 @@ app.get('/contact', function(req, res){
 // For ECE Branch PYQ
 app.get('/ECE/PYQ/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=0 && sem<=0){
+     if(sem>=4 && sem<=4){
   var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
   var ECE = con.query(picker);
   var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'pyq'";
@@ -84,7 +84,7 @@ app.get('/ECE/PYQ/:sem', function(req, res){
 // For ECE Branch notes
 app.get('/ECE/notes/:sem', function(req, res){
   var sem = req.params.sem;
-     if(sem>=0 && sem<=0){
+     if(sem>=4 && sem<=4){
   var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
   var ECE = con.query(picker);
   var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'notes'";
@@ -117,7 +117,7 @@ res.render("./ECE/books" , {ECE:ECE , ECE2:ECE2,sem:sem});
 
   app.get('/ECE/lab/:sem', function(req, res){
     var sem = req.params.sem;
-       if(sem>=0 && sem<=0){
+       if(sem>=4 && sem<=4){
     var picker = "SELECT DISTINCT subject FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'lab'";
     var ECE = con.query(picker);
     var picker2 = "SELECT name , subject,semester,link FROM ECE WHERE semester ='"+sem+"'"+"AND "+"stream = 'ECE'"+"AND "+"type = 'lab'";
