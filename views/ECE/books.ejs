@@ -18,6 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@300&display=swap"
     rel="stylesheet">
   <!-- / Fonts Used-->
+
+
   <style>
     .mainbox {
       background-color: #f6f5fc;
@@ -74,9 +76,8 @@
       animation-duration: 1s;
       animation-timing-function: ease-out;
       transform: scale(1);
-     /* min-width: 250px; */
+      min-width: 250px;
       max-width: 300px;
-      width :144px;
       
     }
 
@@ -120,7 +121,6 @@
     <center>
       <div class="maintext mt-5">Choice is all yours</div>
       <hr>
-      <form method="POST" action="/tcs">
       <select name="subject" id="subjects" onchange="myFunction()" class="mb-2">
         <option>Select Subject</option>
         <% for(var i=0; i<ECE.length; i++){%>
@@ -133,16 +133,14 @@
       <select name="books" id="books" class="mb-2">
         <option>Select Subject First</option>
       </select>
-
       <br>
-      <a id="dnld"><input type="submit" class="download mb-5 mt-1"></button></a>
-    </form>
+      <a id="dnld" href="" target="_blank"><button onclick="dwn()" class="download mb-5 mt-1">View</button></a>
       <br><br><br>
     </center>
     <!-- /1st Container -->
 
     <script>
-      
+      var link = [<% for (var u = 0; u < ECE2.length; u++) { %> "<%= ECE2[u].link %>",<%}%>];
       document.getElementById("dnld").style.display = "none";
       const name = [<% for (var u = 0; u < ECE2.length; u++) { %> "<%= ECE2[u].name %>",<%}%>];
       const subject = [<% for (var u = 0; u < ECE2.length; u++) { %> "<%= ECE2[u].subject %>",<%}%>];
@@ -164,6 +162,7 @@
               var c = document.createElement("option");
               c.text = name[i];
               b.options.add(c);
+              link2[count] = link[i];
               count++;
             }
           }
@@ -171,7 +170,22 @@
           document.getElementById("dnld").style.display = "inline";
         }
       }
+      function dwn() {
+
+        if (l == "") {
+          var sem = "<%= sem %>";
+          var url = "http://starwebsite.lovestoblog.com/ECE/" + sem + "/" + "books/" + document.getElementById("books").value + ".pdf";
+          document.getElementById("dnld").setAttribute("href", url);
+        }
+        else {
+          var index = document.getElementById("books").selectedIndex;
+          var l = link[index];
+          var url = "https://drive.google.com/file/d/" + link2[index] + "/preview?usp=sharing";
+          document.getElementById("dnld").setAttribute("href", url);
+        }
+      }
     </script>
     <%-include('../footer')%>
 </body>
+
 </html>
